@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Padrón de Empresas Guerrerenses - SEFODECO</title>
+	<meta name="description" content="Directorio público de empresas guerrerenses. Consulta el padrón oficial de la Secretaría de Fomento y Desarrollo Económico del estado de Guerrero.">
+	<link rel="icon" type="image/png" href="../img/favicon.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="padron">
+
+	<!-- ===== HEADER ===== -->
+	<header id="header" class="site-header">
+		<div class="header-top">
+			<div class="container header-top-inner">
+				<a href="../index.html" class="header-back">← Volver a SEFODECO</a>
+			</div>
+		</div>
+		<div class="header-middle" id="headerMiddle">
+			<div class="container header-middle-inner">
+				<a href="index.html" class="header-logo" aria-label="Padrón de Empresas Guerrerenses">
+					<img src="../img/logo.svg" alt="Logo SEFODECO" width="184" height="50">
+				</a>
+				<nav class="main-nav" aria-label="Principal">
+					<ul>
+						<li><a href="#directorio">Directorio</a></li>
+						<li><a href="#que-es">¿Qué es?</a></li>
+						<li><a href="#beneficios">Beneficios</a></li>
+						<li><a href="#registro">Cómo registrarse</a></li>
+						<li><a href="#faq">Preguntas frecuentes</a></li>
+					</ul>
+				</nav>
+				<button type="button" class="menu-trigger" id="menuTrigger" aria-expanded="false" aria-controls="offcanvas">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2.2H3zM3 10.9h18v2.2H3zM3 15.8h18V18H3z"/></svg>
+					<span>Menú</span>
+				</button>
+			</div>
+		</div>
+	</header>
+
+	<!-- ===== OFF-CANVAS ===== -->
+	<div class="offcanvas-backdrop" id="offcanvasBackdrop"></div>
+	<aside class="offcanvas" id="offcanvas" aria-hidden="true">
+		<div class="offcanvas-head">
+			<img src="../img/logo-vertical.png" alt="SEFODECO vertical">
+			<button type="button" class="offcanvas-close" id="offcanvasClose" aria-label="Cerrar menú">×</button>
+		</div>
+		<nav class="offcanvas-nav" aria-label="Menú móvil">
+			<ul>
+				<li><a href="#directorio">Directorio</a></li>
+				<li><a href="#que-es">¿Qué es?</a></li>
+				<li><a href="#beneficios">Beneficios</a></li>
+				<li><a href="#registro">Cómo registrarse</a></li>
+				<li><a href="#faq">Preguntas frecuentes</a></li>
+				<li><a href="../index.html">← Volver a SEFODECO</a></li>
+			</ul>
+		</nav>
+	</aside>
+
+	<main>
+		<!-- ===== HERO ===== -->
+		<section class="hero">
+			<div class="container hero-inner">
+				<h1>Padrón de Empresas <span>Guerrerenses</span></h1>
+				<p class="hero-sub">Directorio público oficial de empresas del estado de Guerrero. Encuentra proveedores, productos y servicios registrados.</p>
+				<div class="hero-actions">
+					<a href="#directorio" class="btn btn-primary">Consultar directorio</a>
+					<a href="#registro" class="btn btn-outline">¿Cómo registrarme?</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== DIRECTORIO ===== -->
+		<section class="directorio" id="directorio">
+			<div class="container">
+				<div class="section-head">
+					<p class="section-kicker">Directorio público</p>
+					<h2>Directorio de empresas</h2>
+					<p>Busca por nombre, producto o actividad, y filtra por sector, región o municipio.</p>
+				</div>
+				<div class="search-box">
+					<input type="search" id="searchInput" placeholder="Buscar empresa, producto o actividad…" aria-label="Buscar empresa">
+				</div>
+				<div class="filters">
+					<div class="filter">
+						<label for="filterSector">Sector</label>
+						<select id="filterSector">
+							<option value="">Todos los sectores</option>
+						</select>
+					</div>
+					<div class="filter">
+						<label for="filterRegion">Región</label>
+						<select id="filterRegion">
+							<option value="">Todas las regiones</option>
+						</select>
+					</div>
+					<div class="filter">
+						<label for="filterMunicipio">Municipio</label>
+						<select id="filterMunicipio">
+							<option value="">Todos los municipios</option>
+						</select>
+					</div>
+					<button type="button" class="btn-clear" id="clearFilters">Limpiar filtros</button>
+				</div>
+				<p class="results-info" id="resultsInfo" aria-live="polite"></p>
+				<div class="empresas-grid" id="empresasGrid"></div>
+				<nav class="pagination" id="pagination" aria-label="Paginación"></nav>
+			</div>
+		</section>
+
+		<!-- ===== QUÉ ES ===== -->
+		<section class="que-es" id="que-es">
+			<div class="container">
+				<div class="section-head">
+					<p class="section-kicker">Conócenos</p>
+					<h2>¿Qué es el Padrón de Empresas Guerrerenses?</h2>
+					<p>Es el registro público oficial que integra a las empresas, productores y prestadores de servicios del estado de Guerrero, con el objetivo de fortalecer la actividad económica local y facilitar el encuentro entre oferta y demanda.</p>
+				</div>
+				<div class="feature-grid">
+					<article class="feature-card">
+						<span class="feature-icon">
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+						</span>
+						<h3>Objetivo</h3>
+						<p>Impulsar la formalidad, la competitividad y la vinculación comercial de las empresas guerrerenses, en coordinación con los sectores empresarial, educativo y gubernamental.</p>
+					</article>
+					<article class="feature-card">
+						<span class="feature-icon">
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+						</span>
+						<h3>Cobertura</h3>
+						<p>Integra empresas de las distintas regiones del estado: Acapulco, Centro, Norte, Tierra Caliente, Costa Grande, Costa Chica, Montaña y más.</p>
+					</article>
+					<article class="feature-card">
+						<span class="feature-icon">
+							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+						</span>
+						<h3>Acceso público</h3>
+						<p>La información es pública y gratuita. Consulta el directorio por sector, región, municipio o palabra clave para encontrar lo que necesitas.</p>
+					</article>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== BENEFICIOS ===== -->
+		<section class="beneficios" id="beneficios">
+			<div class="container">
+				<div class="section-head">
+					<p class="section-kicker">¿Por qué estar en el padrón?</p>
+					<h2>Beneficios de estar registrado</h2>
+				</div>
+				<div class="benefits-grid">
+					<div class="benefit-item">
+						<span class="benefit-num">01</span>
+						<h3>Mayor visibilidad</h3>
+						<p>Tu empresa aparece en el directorio público oficial, accesible para ciudadanos y dependencias de gobierno.</p>
+					</div>
+					<div class="benefit-item">
+						<span class="benefit-num">02</span>
+						<h3>Vinculación comercial</h3>
+						<p>Facilita el contacto entre proveedores locales y compradores de los sectores público y privado.</p>
+					</div>
+					<div class="benefit-item">
+						<span class="benefit-num">03</span>
+						<h3>Acceso a programas</h3>
+						<p>Las empresas registradas son elegibles para convocatorias y apoyos de fomento económico de SEFODECO.</p>
+					</div>
+					<div class="benefit-item">
+						<span class="benefit-num">04</span>
+						<h3>Formalización</h3>
+						<p>Fomenta la regularización y formalidad de las empresas, mejorando su competitividad y confianza comercial.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== ÚNETE AL PADRÓN ===== -->
+		<section class="stats" id="estadisticas">
+			<div class="container">
+				<div class="section-head">
+					<p class="section-kicker">Únete al padrón</p>
+					<h2>¿Tu empresa aún no aparece aquí?</h2>
+					<p>Estas empresas ya forman parte del directorio público de Guerrero y están siendo encontradas por clientes, compradores y dependencias. La tuya puede ser la siguiente: es gratis, toma minutos y abre la puerta a nuevas oportunidades.</p>
+				</div>
+				<div class="data-col" id="dataCol">
+					<div class="data">
+						<div class="counter">
+							<span class="value" id="statEmpresas" data-target="0" data-seconds="2">0</span>
+							<span class="unit">+</span>
+						</div>
+						<span class="label">Empresas registradas</span>
+					</div>
+					<div class="data">
+						<div class="counter">
+							<span class="value" id="statSectores" data-target="0" data-seconds="2">0</span>
+						</div>
+						<span class="label">Sectores económicos</span>
+					</div>
+					<div class="data">
+						<div class="counter">
+							<span class="value" id="statMunicipios" data-target="0" data-seconds="2">0</span>
+						</div>
+						<span class="label">Municipios de Guerrero</span>
+					</div>
+				</div>
+				<div class="stats-breakdown" id="statsBreakdown"></div>
+				<div class="cta-panel">
+					<div>
+						<h3>No dejes que tu empresa pase desapercibida</h3>
+						<p>Regístrate hoy y forma parte del crecimiento económico de Guerrero.</p>
+					</div>
+					<a href="#registro" class="btn btn-cta">Quiero registrarme</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== CÓMO REGISTRARSE ===== -->
+		<section class="registro" id="registro">
+			<div class="container">
+				<div class="section-head">
+					<p class="section-kicker">Únete al padrón</p>
+					<h2>¿Cómo registrarse?</h2>
+				</div>
+				<div class="steps">
+					<div class="step">
+						<span class="step-num">1</span>
+						<h3>Reúne tus documentos</h3>
+						<p>Identificación oficial, comprobante de domicilio, constancia fiscal (RFC) y datos de contacto de la empresa.</p>
+					</div>
+					<div class="step">
+						<span class="step-num">2</span>
+						<h3>Envía tu formato por correo</h3>
+						<p>Completa el formato de inscripción con los datos de tu actividad económica y envíalo, junto con tu documentación, al correo <a href="mailto:sefodeco@guerrero.gob.mx">sefodeco@guerrero.gob.mx</a>.</p>
+					</div>
+					<div class="step">
+						<span class="step-num">3</span>
+						<h3>Recibe la validación</h3>
+						<p>El equipo de SEFODECO revisa tu información y confirma la validez de tu registro.</p>
+					</div>
+					<div class="step">
+						<span class="step-num">4</span>
+						<h3>Forma parte del padrón</h3>
+						<p>Una vez validado, tu empresa aparecerá en el directorio público de empresas guerrerenses.</p>
+					</div>
+				</div>
+				<div class="registro-contact">
+					<p>¿Dudas sobre tu registro? Contáctanos:</p>
+					<a href="tel:+527474719700" class="btn btn-outline">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+						(+52) 747 471 9700
+					</a>
+					<a href="mailto:sefodeco@guerrero.gob.mx" class="btn btn-outline">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+						sefodeco@guerrero.gob.mx
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- ===== FAQ ===== -->
+		<section class="faq" id="faq">
+			<div class="container">
+				<div class="section-head">
+					<p class="section-kicker">Resolvemos tus dudas</p>
+					<h2>Preguntas frecuentes</h2>
+				</div>
+				<div class="faq-list">
+					<div class="faq-item">
+						<button class="faq-question" aria-expanded="false">¿El registro en el padrón tiene algún costo?<span class="faq-toggle">+</span></button>
+						<div class="faq-answer"><p>No. El registro en el Padrón de Empresas Guerrerenses es completamente gratuito.</p></div>
+					</div>
+					<div class="faq-item">
+						<button class="faq-question" aria-expanded="false">¿Qué requisitos necesito para inscribir mi empresa?<span class="faq-toggle">+</span></button>
+						<div class="faq-answer"><p>Identificación oficial vigente, comprobante de domicilio, RFC y datos de contacto. Personas físicas o morales con actividad económica en Guerrero.</p></div>
+					</div>
+					<div class="faq-item">
+						<button class="faq-question" aria-expanded="false">¿Puedo modificar o actualizar los datos de mi empresa?<span class="faq-toggle">+</span></button>
+						<div class="faq-answer"><p>Sí. Para actualizar tus datos (teléfono, correo, dirección o actividad), acude a las oficinas de SEFODECO o envía tu solicitud por correo electrónico.</p></div>
+					</div>
+					<div class="faq-item">
+						<button class="faq-question" aria-expanded="false">¿El padrón incluye empresas de todo el estado de Guerrero?<span class="faq-toggle">+</span></button>
+						<div class="faq-answer"><p>Sí. El padrón integra empresas de todas las regiones del estado y se encuentra en constante crecimiento con nuevos registros.</p></div>
+					</div>
+					<div class="faq-item">
+						<button class="faq-question" aria-expanded="false">¿Cómo puedo aparecer en el directorio público?<span class="faq-toggle">+</span></button>
+						<div class="faq-answer"><p>Completando tu registro ante SEFODECO y validando la información de tu empresa. Una vez aprobado, tus datos se publican en este directorio.</p></div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<!-- ===== FOOTER ===== -->
+	<footer class="site-footer" id="footer">
+		<div class="container footer-grid">
+			<div class="footer-col">
+				<h5>Información</h5>
+				<ul>
+					<li><a href="../index.html">Inicio SEFODECO</a></li>
+					<li><a href="#que-es">¿Qué es el padrón?</a></li>
+					<li><a href="#beneficios">Beneficios</a></li>
+					<li><a href="#registro">Cómo registrarse</a></li>
+				</ul>
+			</div>
+			<div class="footer-col">
+				<h5>Servicios</h5>
+				<ul>
+					<li><a href="#directorio">Directorio de empresas</a></li>
+					<li><a href="../index.html">Padrón de Artesanos</a></li>
+					<li><a href="../index.html">Prof. Inmobiliarios</a></li>
+				</ul>
+			</div>
+			<div class="footer-col">
+				<h5>Contacto</h5>
+				<ul>
+					<li>Teléfono: (+52) 747 471 9700 Ext. #9828</li>
+					<li>Email: <a href="mailto:sefodeco@guerrero.gob.mx">sefodeco@guerrero.gob.mx</a></li>
+					<li>Lun - Vie: 9 AM - 6 PM</li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<div class="container">
+				<p>Copyright © 2026 - Secretaría de Fomento y Desarrollo Económico - Gobierno del Estado de Guerrero</p>
+			</div>
+		</div>
+	</footer>
+
+	<button type="button" class="back-to-top" id="backToTop" aria-label="Ir arriba">↑</button>
+
+	<script src="data/empresas.js"></script>
+	<script src="js/main.js"></script>
+</body>
+</html>

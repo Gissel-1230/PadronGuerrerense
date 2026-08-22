@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Detalle de empresa - Padrón de Empresas Guerrerenses</title>
+	<meta name="description" content="Ficha informativa de empresa del Padrón de Empresas Guerrerenses de SEFODECO.">
+	<link rel="icon" type="image/png" href="../img/favicon.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Encode+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="padron">
+
+	<!-- ===== HEADER ===== -->
+	<header id="header" class="site-header">
+		<div class="header-top">
+			<div class="container header-top-inner">
+				<a href="index.html#directorio" class="header-back">← Volver al directorio</a>
+			</div>
+		</div>
+		<div class="header-middle">
+			<div class="container header-middle-inner">
+				<a href="index.html" class="header-logo" aria-label="Padrón de Empresas Guerrerenses">
+					<img src="../img/logo.svg" alt="Logo SEFODECO" width="184" height="50">
+				</a>
+				<nav class="main-nav" aria-label="Principal">
+					<ul>
+						<li><a href="index.html#que-es">¿Qué es?</a></li>
+						<li><a href="index.html#beneficios">Beneficios</a></li>
+						<li><a href="index.html#directorio">Directorio</a></li>
+						<li><a href="index.html#registro">Cómo registrarse</a></li>
+						<li><a href="index.html#faq">Preguntas frecuentes</a></li>
+					</ul>
+				</nav>
+				<button type="button" class="menu-trigger" id="menuTrigger" aria-expanded="false" aria-controls="offcanvas">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2.2H3zM3 10.9h18v2.2H3zM3 15.8h18V18H3z"/></svg>
+					<span>Menú</span>
+				</button>
+			</div>
+		</div>
+	</header>
+
+	<!-- ===== OFF-CANVAS ===== -->
+	<div class="offcanvas-backdrop" id="offcanvasBackdrop"></div>
+	<aside class="offcanvas" id="offcanvas" aria-hidden="true">
+		<div class="offcanvas-head">
+			<img src="../img/logo-vertical.png" alt="SEFODECO vertical">
+			<button type="button" class="offcanvas-close" id="offcanvasClose" aria-label="Cerrar menú">×</button>
+		</div>
+		<nav class="offcanvas-nav" aria-label="Menú móvil">
+			<ul>
+				<li><a href="index.html#que-es">¿Qué es?</a></li>
+				<li><a href="index.html#beneficios">Beneficios</a></li>
+				<li><a href="index.html#directorio">Directorio</a></li>
+				<li><a href="index.html#registro">Cómo registrarse</a></li>
+				<li><a href="index.html#faq">Preguntas frecuentes</a></li>
+				<li><a href="index.html">← Volver al padrón</a></li>
+			</ul>
+		</nav>
+	</aside>
+
+	<main>
+		<!-- ===== DETALLE DE EMPRESA ===== -->
+		<section class="detail">
+			<div class="container">
+				<a href="index.html#directorio" class="detail-back">
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+					Volver al directorio
+				</a>
+				<div id="detailCard"></div>
+			</div>
+		</section>
+	</main>
+
+	<!-- ===== FOOTER ===== -->
+	<footer class="site-footer" id="footer">
+		<div class="container footer-grid">
+			<div class="footer-col">
+				<h5>Información</h5>
+				<ul>
+					<li><a href="index.html">Inicio del padrón</a></li>
+					<li><a href="index.html#que-es">¿Qué es el padrón?</a></li>
+					<li><a href="index.html#beneficios">Beneficios</a></li>
+					<li><a href="index.html#registro">Cómo registrarse</a></li>
+				</ul>
+			</div>
+			<div class="footer-col">
+				<h5>Servicios</h5>
+				<ul>
+					<li><a href="index.html#directorio">Directorio de empresas</a></li>
+					<li><a href="../index.html">Padrón de Artesanos</a></li>
+					<li><a href="../index.html">Prof. Inmobiliarios</a></li>
+				</ul>
+			</div>
+			<div class="footer-col">
+				<h5>Contacto</h5>
+				<ul>
+					<li>Teléfono: (+52) 747 471 9700 Ext. #9828</li>
+					<li>Email: <a href="mailto:sefodeco@guerrero.gob.mx">sefodeco@guerrero.gob.mx</a></li>
+					<li>Lun - Vie: 9 AM - 6 PM</li>
+				</ul>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<div class="container">
+				<p>Copyright © 2026 - Secretaría de Fomento y Desarrollo Económico - Gobierno del Estado de Guerrero</p>
+			</div>
+		</div>
+	</footer>
+
+	<script src="data/empresas.js"></script>
+	<script src="js/empresa.js"></script>
+</body>
+</html>
