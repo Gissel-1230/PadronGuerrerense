@@ -315,12 +315,12 @@
     var sectores = unique(data.map(function(e) { return toTitleCase(e.sector); })).sort();
     
     // Regiones base por si están vacías, sumando las que vengan de DB
-    var baseRegiones = ['Acapulco', 'Centro', 'Costa Chica', 'Costa Grande', 'Montaña', 'Norte', 'Sierra', 'Tierra Caliente'];
+    var baseRegiones = ['Acapulco', 'Centro', 'Costa Chica', 'Costa Grande', 'Montaña', 'Norte', 'Tierra Caliente'];
     var dynamicRegiones = unique(data.map(function(e) { return toTitleCase(e.region); }));
     var allRegiones = unique(baseRegiones.concat(dynamicRegiones)).sort();
 
     // Municipios base requeridos + todos los dinámicos (formateados)
-    var baseMunicipios = ['Acapulco de Juárez', 'Chilpancingo de los Bravo', 'Iguala de la Independencia', 'Taxco de Alarcón', 'Zihuatanejo de Azueta', 'Tlapa de Comonfort', 'Chilapa de Álvarez', 'Tepecoacuilco de Trujano'];
+    var baseMunicipios = ['Acapulco de Juárez', 'Chilpancingo de los Bravo', 'Iguala de la Independencia', 'Taxco de Alarcón', 'Zihuatanejo de Azueta', 'Tlapa de Comonfort', 'Tepecoacuilco de Trujano'];
     var dynamicMunicipios = unique(data.map(function(e) { return toTitleCase(e.municipio); }));
     var allMunicipios = unique(baseMunicipios.concat(dynamicMunicipios)).sort();
 
@@ -346,9 +346,9 @@
     }, { threshold: 0.3 });
     if (document.getElementById('dataCol')) observer.observe(document.getElementById('dataCol'));
 
-    // Función constructora para las columnas principales (máx 5 items)
+    // Función constructora para las columnas principales (sectores: todos; región/municipio: máx 4 + Ver Más)
     function createColumnHTML(title, items, countFn, type) {
-      var limit = 5;
+      var limit = type === 'sector' ? 5 : 4;
       var html = '<div class="stat-col-breakdown"><h4>' + title + '</h4><ul>';
       var visibleItems = items.slice(0, limit);
       
@@ -358,7 +358,7 @@
       html += '</ul>';
 
       if (items.length > limit) {
-        html += '<button type="button" class="btn-ver-mas" data-type="' + type + '">Ver todos (' + items.length + ')</button>';
+        html += '<button type="button" class="btn-ver-mas" data-type="' + type + '">Ver Más</button>';
       }
       html += '</div>';
       return html;

@@ -117,12 +117,15 @@
       '<div class="detail-thumb">' + thumb + '</div>' +
       '<div class="detail-info">' +
       
-      // Bloque de datos de la empresa (Empresa, Sector, Actividad, Producto) sin negritas en etiquetas
+      // Título de la empresa
+      '<span class="detail-eyebrow">Empresa</span>' +
+      '<h3 class="detail-title">' + empresaNombre + '</h3>' +
+
+      // Bloque de datos como etiquetas píldora
       '<div class="detail-fields">' +
-        '<p><span class="label-field">Empresa:</span> ' + empresaNombre + '</p>' +
-        '<p><span class="label-field">Sector:</span> ' + empresaSector + '</p>' +
-        '<p><span class="label-field">Actividad:</span> ' + empresaActividad + '</p>' +
-        '<p><span class="label-field">Producto:</span> ' + empresaProducto + '</p>' +
+        '<p><span class="badge-pill">Sector: <span class="badge-value">' + empresaSector + '</span></span></p>' +
+        '<p><span class="badge-pill">Actividad: <span class="badge-value">' + empresaActividad + '</span></span></p>' +
+        '<p><span class="badge-pill">Producto: <span class="badge-value">' + empresaProducto + '</span></span></p>' +
       '</div>' +
 
       // Bloque de ubicación sin negritas en las etiquetas
