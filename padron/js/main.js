@@ -358,7 +358,7 @@
       html += '</ul>';
 
       if (items.length > limit) {
-        html += '<button type="button" class="btn-ver-mas" data-type="' + type + '">Ver Más</button>';
+        html += '<button type="button" class="btn-ver-mas" data-type="' + type + '">Ver más</button>';
       }
       html += '</div>';
       return html;
